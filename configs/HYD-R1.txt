@@ -1,0 +1,101 @@
+interface Loopback0
+ ip address 10.255.0.1 255.255.255.255
+
+interface FastEthernet0/0
+ description HQ LAN
+ ip address 10.0.0.1 255.255.255.0
+ ip nat inside
+ duplex auto
+ speed auto
+
+interface FastEthernet0/1
+ description To ISP
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+
+interface Serial0/0/0
+ description To HYD-R2
+ ip address 10.0.255.1 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 ******
+ ip nat inside
+ clock rate 2000000
+
+interface Serial0/0/1
+ description To IND-R
+ ip address 10.1.255.1 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 *******
+ ip nat inside
+ clock rate 2000000
+
+interface Serial0/1/0
+ description To MUM-R
+ ip address 10.2.255.1 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 ******
+ ip nat inside
+ clock rate 2000000
+
+interface Serial0/1/1
+ description To DEL-R
+ ip address 10.3.255.1 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 *******
+ ip nat inside
+ clock rate 2000000
+
+interface Serial0/2/0
+ description To PUN-R
+ ip address 10.4.255.1 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 ********
+ ip nat inside
+ clock rate 2000000
+
+interface Serial0/2/1
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/3/0
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/3/1
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Vlan1
+ no ip address
+ shutdown
+
+router ospf 1
+ router-id 10.255.0.1
+ log-adjacency-changes
+ area 0 range 10.0.0.0 255.255.0.0
+ area 1 range 10.1.0.0 255.255.0.0
+ area 2 range 10.2.0.0 255.255.0.0
+ area 3 range 10.3.0.0 255.255.0.0
+ area 4 range 10.4.0.0 255.255.0.0
+ passive-interface FastEthernet0/0
+ network 10.0.0.0 0.0.0.255 area 0
+ network 10.0.255.0 0.0.0.3 area 0
+ network 10.255.0.1 0.0.0.0 area 0
+ network 10.1.255.0 0.0.0.3 area 1
+ network 10.2.255.0 0.0.0.3 area 2
+ network 10.3.255.0 0.0.0.3 area 3
+ network 10.4.255.0 0.0.0.3 area 4
+ default-information originate
+
+ip nat inside source list 1 interface FastEthernet0/1 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 203.0.113.1 
+
+ip flow-export version 9
+
+access-list 1 permit 10.0.0.0 0.255.255.255

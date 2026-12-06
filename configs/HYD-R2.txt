@@ -1,0 +1,82 @@
+interface Loopback0
+ ip address 10.255.0.2 255.255.255.255
+
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+
+interface Serial0/0/0
+ description To HYD-R1
+ ip address 10.0.255.2 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey123
+
+interface Serial0/0/1
+ description To IND-R
+ ip address 10.1.255.5 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey123
+ clock rate 2000000
+
+interface Serial0/1/0
+ description To MUM-R
+ ip address 10.2.255.5 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey123
+ clock rate 2000000
+
+interface Serial0/1/1
+ description To DEL-R
+ ip address 10.3.255.5 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey123
+ clock rate 2000000
+
+interface Serial0/2/0
+ description To PUN-R
+ ip address 10.4.255.5 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey123
+ clock rate 2000000
+
+interface Serial0/2/1
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/3/0
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/3/1
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Vlan1
+ no ip address
+ shutdown
+
+router ospf 1
+ router-id 10.255.0.2
+ log-adjacency-changes
+ area 0 range 10.0.0.0 255.255.0.0
+ area 1 range 10.1.0.0 255.255.0.0
+ area 2 range 10.2.0.0 255.255.0.0
+ area 3 range 10.3.0.0 255.255.0.0
+ area 4 range 10.4.0.0 255.255.0.0
+ network 10.0.255.0 0.0.0.3 area 0
+ network 10.255.0.2 0.0.0.0 area 0
+ network 10.1.255.4 0.0.0.3 area 1
+ network 10.2.255.4 0.0.0.3 area 2
+ network 10.3.255.4 0.0.0.3 area 3
+ network 10.4.255.4 0.0.0.3 area 4

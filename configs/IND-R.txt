@@ -1,0 +1,69 @@
+interface Loopback0
+ ip address 10.255.0.11 255.255.255.255
+
+interface FastEthernet0/0
+ description Indore LAN
+ ip address 10.1.0.1 255.255.255.0
+ duplex auto
+ speed auto
+
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+
+interface Serial0/0/0
+ description To HYD-R1
+ ip address 10.1.255.2 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey123
+
+interface Serial0/0/1
+ description To HYD-R2
+ ip address 10.1.255.6 255.255.255.252
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 OspfKey123
+
+interface Serial0/1/0
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/1/1
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/2/0
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/2/1
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/3/0
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Serial0/3/1
+ no ip address
+ clock rate 2000000
+ shutdown
+
+interface Vlan1
+ no ip address
+ shutdown
+
+router ospf 1
+ router-id 10.255.0.11
+ log-adjacency-changes
+ passive-interface FastEthernet0/0
+ network 10.1.0.0 0.0.0.255 area 1
+ network 10.1.255.0 0.0.0.3 area 1
+ network 10.1.255.4 0.0.0.3 area 1
+ network 10.255.0.11 0.0.0.0 area 1
